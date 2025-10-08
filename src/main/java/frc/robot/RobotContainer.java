@@ -37,17 +37,19 @@ public class RobotContainer {
   
   private void configureBindings() {
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-      double sensitivity = 1.0;
+      double sensitivity = 0.7;
     drivetrain.setDefaultCommand(
         new RunCommand(
             () -> drivetrain.arcadeDrive(
                     MathUtil.applyDeadband(m_driverController.getLeftY(), 0.3) * sensitivity,
-                    MathUtil.applyDeadband(m_driverController.getRightX(), 0.3) * sensitivity),
+                    MathUtil.applyDeadband(m_driverController.getRightX(), 0.3)),
             drivetrain));
         
 
     
-   m_driverController.rightTrigger().onTrue(Shooter.runShooter(0.4)).onFalse(Shooter.stopShooter());
+   m_driverController.rightTrigger().onTrue(Shooter.runShooter(1.0)).onFalse(Shooter.stopShooter());
+   m_driverController.leftTrigger().onTrue(Shooter.runFeeder(1.0)).onFalse(Shooter.stopFeeder());
+
   }
    
   /**
